@@ -6,6 +6,15 @@
 2. [Светлый акцент](https://mailrubtsov.github.io/notarius-lugovskaya/2/)
 3. [Кабинет нотариуса](https://mailrubtsov.github.io/notarius-lugovskaya/3/)
 
+## Первые экраны
+
+| [Бордовая классика](https://mailrubtsov.github.io/notarius-lugovskaya/1/) | [Светлый акцент](https://mailrubtsov.github.io/notarius-lugovskaya/2/) | [Кабинет нотариуса](https://mailrubtsov.github.io/notarius-lugovskaya/3/) |
+|---|---|---|
+| ![Классика на компьютере](preview/1.webp) | ![Светлый вариант на компьютере](preview/2.webp) | ![Кабинет на компьютере](preview/3.webp) |
+| ![Классика на телефоне](preview/m1.webp) | ![Светлый вариант на телефоне](preview/m2.webp) | ![Кабинет на телефоне](preview/m3.webp) |
+
+## Как устроен проект
+
 Это стенд для выбора оформления. Рабочий домен не подключён. Страницы помечены noindex. Для локального просмотра откройте index.html. Общие стили находятся в site.css, логика меню, поиска и галереи в site.js.
 
 Сведения и оригинал фотографии взяты со страницы [О нотариусе](https://ваш-нотариус.рф/o-notariuse/), график и фотографии маршрута из [Контактов](https://ваш-нотариус.рф/kontakty/). На втором и третьем первых экранах использованы иллюстрации ImageGen по портрету. Интерьер кабинета вымышленный. До запуска согласовать сходство. Шрифты Manrope и Cormorant распространяются по OFL, тексты лицензий в assets.
