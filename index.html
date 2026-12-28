@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Ольга Луговская · Три новые концепции</title>
+<title>Нотариус Ольга Луговская · Сайт и макеты</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23242725%22/%3E%3Cpath%20d%3D%22M11%2013v22m13-22v22m13-22v22%22%20stroke%3D%22white%22%20stroke-width%3D%227%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="edition.css">
 <style>
@@ -51,10 +51,25 @@ h1{font-size:clamp(32px,8.5vw,47px)}
 .card .open{color:var(--tone)}
 .card small{font-weight:600}
 @media(min-width:741px){.card{display:flex;flex-direction:column}.card p{flex:1}.grid{gap:1.75vw}}
+
+.current{background:#550e20;color:#fff;isolation:isolate;display:flex;align-items:center;position:relative;padding:clamp(32px,4vw,76px);margin-top:32px;overflow:hidden;border-radius:12px}
+.current img{position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;object-position:99% center;mask-image:linear-gradient(90deg,transparent 0%,black 42%);z-index:-1}
+.current div{width:53%}.current small{letter-spacing:.14em;text-transform:uppercase;color:#f6d79d;font-weight:700}
+.current h1{color:#fff;margin:.25em 0;letter-spacing:-.05em;line-height:1.13}
+.current p{max-width:40ch;font-size:clamp(15px,1.3vw,20px);line-height:1.5;color:#fff6ee}
+.current span{background:#f6d79d;color:#550e20;display:inline-flex;padding:15px 25px;border-radius:50px;margin-top:22px;font-weight:700;font-size:16px}
+.row h2{font:650 clamp(25px,2.4vw,42px)/1.14 Manrope;letter-spacing:-.04em;margin:0}
+@media (hover:hover){.current:hover span{background:#fff1d2}}
+@media(max-width:740px){.current{padding:0 0 28px;flex-direction:column;margin-top:20px}.current img{position:static;order:-1;width:100%;height:auto;aspect-ratio:1.62;mask-image:linear-gradient(black 63%,transparent)}.current div{width:87%;margin-top:-10px}.current h1{font-size:clamp(27px,7.8vw,40px)}.switch button{min-width:0;padding:10px 6px;font-size:13px}}
 </style></head>
 <body><main>
 <div class="top"><strong>Луговская Ольга Сергеевна</strong><span>Нотариус города Москвы · Щербинка</span></div>
-<div class="row"><h1>Три новые концепции</h1>
+<a class="current" href="04/index.html">
+ <div><small>04 · Щербинка</small><h1>Сайт Ольги Луговской</h1>
+ <p>Памятки по нотариальным действиям, тарифы, документы и запись на приём</p><span>Открыть сайт　↗</span></div>
+ <img src="assets/office.webp" alt="" width="1915" height="821">
+</a>
+<div class="row"><h2>Предыдущие макеты</h2>
 <div role="group" aria-label="Вид превью" class="switch">
 <button aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Компьютер</button>
 <button aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 19h2"/></svg>Телефон</button>
@@ -72,7 +87,7 @@ h1{font-size:clamp(32px,8.5vw,47px)}
  <div class="shot"><img class="desk" src="preview/new3.webp" width="1440" height="900" alt="" style="height:auto"><img class="mob" src="preview/phone3.webp" alt=""></div>
  <h2><small>03</small> Архитектура</h2><p>Строгая геометрия и выбор услуги прямо на первом экране.</p>
  <span class="open">Открыть вариант 3 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
-</div><p class="note">Первые экраны оформлены с помощью ИИ. Во втором варианте портрет создан по фотографии нотариуса. Здание в третьем варианте — иллюстрация.</p>
+</div><p class="note">Изображение на обложке создано с помощью ИИ по фотографии нотариуса. Оригинал можно увидеть в разделе «О нотариусе». Макеты 01–03 показывают ранние варианты главной страницы.</p>
 </main><script>
 const buttons=document.querySelectorAll('button')
 buttons.forEach((b,i)=>b.onclick=()=>{
