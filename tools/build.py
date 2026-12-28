@@ -28,7 +28,7 @@ ROUTES = {'notary':'o-notariuse/', 'actions':GUIDES, 'fees':FEES, 'privacy':'pri
           'faq':FAQ, 'contacts':'kontakty/', 'reading':'poleznoe/', 'resources':'reestry/', 'feedback':'otzyvy/'}
 PARENTS = {
     'prepare':'faq', 'reception':'faq', 'walk':'contacts', 'drive':'contacts',
-    'visit':'contacts', 'map':'contacts', 'message':'contacts', 'booking':'contacts',
+    'visit':'contacts', 'map':'contacts', 'message':'contacts', 'online':'contacts', 'reception-hours':'contacts',
     'registers':'resources', 'official':'resources', 'rates':'fees', 'benefits':'fees',
     'fees-index':'fees', 'bulletin':'reading', 'stories':'reading'
 }
@@ -47,7 +47,6 @@ GROUPS = {
  'evidence':('Доказательства и взыскание','search','justice'),
  'visit':('Приём вне конторы','pin','house')
 }
-BOOK = 'https://w1299875.yclients.com/'
 def parse(html):
     return BeautifulSoup(html, 'html.parser')
 def read(name):
@@ -265,7 +264,7 @@ def guide_page(g):
     <section class="appointment guide-visit"><div class="wrap">
       <div><p class="eyebrow">Приём в Москве</p><h2>Запись <em>к нотариусу</em></h2>
       <p>Щербинка, ул. 40 лет Октября, 15/1 · 2-й этаж</p></div>
-      <div><a class="button primary" href="{BOOK}" target="_blank" rel="noopener noreferrer">{icon('calendar')}Записаться онлайн</a>
+      <div><a class="button primary" href="#online">{icon('calendar')}Записаться онлайн</a>
       <a href="tel:+74951500044">+7 (495) 150-00-44</a></div></div></section>'''
 
 routes=read_table('routes')

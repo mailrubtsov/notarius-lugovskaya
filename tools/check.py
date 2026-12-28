@@ -25,6 +25,23 @@ for path,file in paths.items():
     if dom.select_one('#map'):
         assert dom.select_one('.open-map[href^="https://yandex.ru/maps/"]')
         assert bool(dom.select_one('#map-frame')) == (not release)
+    # Booking stays on the site, even from a nested guide or the FAQ.
+    calendar='https://n1299875.yclients.com/'
+    local_booking=path in ('/','/o-notariuse/') or path.startswith('/kontakty/')
+    target='#online' if local_booking else '/kontakty/#online'
+    for selector in ('.masthead .button.primary','#nav a[data-area="booking"]','.footer-actions .primary'):
+        entry=dom.select_one(selector)
+        assert entry and not entry.has_attr('target') and urljoin(path,entry['href'])==urljoin(path,target),(path,selector)
+    if dom.select_one('.guide-visit'):
+        assert urljoin(path,dom.select_one('.guide-visit .primary')['href'])==target,path
+    widgets=dom.select('iframe#ms_booking_iframe')
+    assert len(widgets)==int(local_booking),path
+    if local_booking:
+        frame=widgets[0]
+        assert frame.find_parent(id='online') and frame['src']==calendar and frame['title'] and frame['loading']=='lazy',path
+        assert dom.select_one('#online a[target="_blank"]')['href']==calendar,path
+        assert dom.select_one('#online a[href="tel:+74951500044"]'),path
+    assert not dom.select('a[href*="yclients."]:not(.booking-tools a)'),path
     canonical=base.rstrip('/')+path
     assert dom.select_one('link[rel=canonical]')['href']==canonical,path
     assert dom.select_one('meta[name=robots]')['content']==('index,follow' if release else 'noindex,follow')

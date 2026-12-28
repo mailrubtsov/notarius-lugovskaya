@@ -15,6 +15,10 @@ const browser=await chromium.launch();
 const open=async(js=true)=>{
  const p=await browser.newPage({reducedMotion:'reduce',javaScriptEnabled:js});
  p.setDefaultTimeout(4000);
+ // Keep bulk page and resize tests independent of the external calendar.
+ await p.route('https://n1299875.yclients.com/',route=>route.fulfill({
+   contentType:'text/html',body:'<p id="booking-ready">Calendar</p>'
+ }));
  p.on('pageerror',e=>issues.add(p.url()+' '+e.message));
  p.on('response',r=>{if(r.status()>=400)issues.add(r.url()+' '+r.status())});
  return p
@@ -43,6 +47,13 @@ async function inspect(width,large=false) {
       bottom=r.bottom;
     }
   }
+  const frame=document.querySelector('#ms_booking_iframe');
+  if(frame){
+    const panel=frame.closest('#online').getBoundingClientRect();
+    const card=document.querySelector('.schedule').getBoundingClientRect();
+    const overlaps=panel.top<card.bottom && panel.bottom>card.top && panel.left<card.right && panel.right>card.left;
+    if(overlaps||panel.left<0||panel.right>innerWidth+1||frame.clientHeight<650)result.push('booking layout');
+  }
   if(document.documentElement.scrollWidth>innerWidth)result.push('page overflow '+document.documentElement.scrollWidth);
   for(const node of document.querySelectorAll('h1,h2,h3,.article-grid a,.guide-head .button,.article-grid summary,.guide-group a,.library-nav a,.part p,.guide-check label,.guide-visit a,.guide-head .eyebrow,.guide-check button,.related a,.rate-group td,.rate-group th,.rate-group summary,.rate-controls button,.rate-meta,.detail-body a')){
     const r=node.getBoundingClientRect();
@@ -70,6 +81,12 @@ await p.goto(url);
 await p.keyboard.press('Tab')
 await p.keyboard.press('Enter')
 await p.waitForURL('**/#main')
+await p.click('.cover .primary')
+await p.waitForURL(url+'#online')
+await p.frameLocator('#ms_booking_iframe').locator('#booking-ready').waitFor()
+assert.equal(await p.locator('#online').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.masthead').getBoundingClientRect().bottom),true)
+await p.click('.office-title')
+await p.waitForURL(url+'#reception-hours')
 await p.click('.days [aria-label="Воскресенье"]')
 assert.equal(await p.textContent('.day-hours'),'10:00–16:00')
 await p.click('.days [aria-label="Суббота"]')
@@ -171,6 +188,17 @@ await p.click('#vision')
 await p.locator('.guide-entry h3 a').first().click()
 await p.waitForSelector('html.large .guide-check')
 await p.click('#vision')
+await p.goto(url+guide)
+await p.click('.guide-visit a.primary')
+await p.waitForURL(url+'kontakty/#online')
+await p.frameLocator('#ms_booking_iframe').locator('#booking-ready').waitFor()
+assert(await p.locator('#online .booking-help a').isVisible())
+await p.goto(url)
+await p.click('.menu-toggle')
+await p.click('#nav a[data-area="booking"]')
+assert(!(await p.isVisible('#nav')))
+await p.waitForURL(url+'#online')
+await p.frameLocator('#ms_booking_iframe').locator('#booking-ready').waitFor()
 const fallback=await open()
 await fallback.route('**/*.woff2',r=>r.abort())
 await fallback.goto(url+'uslugi-notariusa/notarius-po-nasledstvennym-delam/')
@@ -190,5 +218,5 @@ await p.waitForSelector('.guide-check')
 console.log('Final',checks,'checks',issues.size,'errors',[...issues].slice(0,20));
 await browser.close();
 assert.equal(issues.size,0);
-console.log('Passed search, checklist, print, contact, fees, FAQ, mobile menu, case, no JS and file navigation');
+console.log('Passed booking, search, checklist, print, contact, fees, FAQ, mobile menu, case, no JS and file navigation');
 })().catch(err=>{console.error(err);process.exit(1)})

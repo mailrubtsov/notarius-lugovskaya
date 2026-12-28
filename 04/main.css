@@ -1758,3 +1758,57 @@ address a { font-weight:650 }
 #sunday span, #weekdays span, #weekend span { margin-left:0 }
 .way-images figure { background:var(--paper); min-width:0 }
 .way-images img { background:linear-gradient(90deg,#f7f1e7,#dbc7ac 50%,#f7f1e7) }
+
+/* The calendar is part of the page. Keep alternate contact options outside the frame. */
+#booking .split {
+  grid-template-areas: "intro calendar" "hours calendar";
+  grid-template-columns: minmax(0,1fr) minmax(0,1.14fr);
+  grid-template-rows: auto auto;
+  row-gap: clamp(24px,2.4vw,36px);
+}
+.appointment-copy { grid-area:intro; align-self:end }
+#reception-hours { grid-area:hours; align-self:start }
+#online,#reception-hours { scroll-margin-block-start:14px }
+.booking-box {
+  grid-area:calendar; min-width:0; width:100%; overflow:hidden; background:var(--paper);
+  border-radius:var(--radius); box-shadow:0 14px 40px #26010c21; color:var(--body);
+}
+.booking-tools,.booking-box .booking-help {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  padding:12px clamp(16px,2vw,28px); gap:0 12px; max-width:none;
+}
+.booking-tools { border-bottom:1px solid var(--line); color:var(--ink) }
+.booking-tools strong,.booking-tools a,.booking-help a {
+  display:inline-flex; gap:8px; align-items:center; min-height:40px;
+  font-weight:700; --focus:#9a440b;
+}
+.booking-tools a { font-size:.93rem; gap:4px }
+.booking-tools strong .icon { color:var(--gold) }
+.booking-tools a .icon { width:1.1em; height:1.1em }
+.booking-box iframe {
+  width:100%; height:680px; height:clamp(672px,calc(100svh - var(--clearance,100px) - 164px),740px);
+  display:block; background:white; border:0; color-scheme:light;
+}
+.booking-box .booking-help { border-top:1px solid var(--line); font-size:1rem }
+@container page (max-width:56.25rem) {
+  #booking .split {
+    grid-template-areas:"intro" "calendar" "hours";
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+  }
+}
+.large #booking .split {
+  grid-template-areas:"intro" "calendar" "hours";
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto;
+}
+@container page (max-width:30rem) {
+  .booking-box { width:calc(100% + 2 * var(--gutter) - 16px); justify-self:center }
+  .booking-tools,.booking-box .booking-help { padding:8px 12px; font-size:.9rem; gap:0 8px }
+  .booking-tools a { font-size:.88rem }
+  .booking-tools strong .icon { display:none }
+}
+@container page (max-width:22rem) {
+  .booking-tools strong { display:none }
+  .booking-tools,.booking-box .booking-help { justify-content:center }
+}

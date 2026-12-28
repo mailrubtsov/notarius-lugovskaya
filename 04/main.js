@@ -467,7 +467,7 @@ if (form) {
   }
 }
 
-if ($('.schedule')) {
+if ($('.daily-hours')) {
   // Keep the time separate from the published schedule, including on holidays.
   const clock = $('#moscow');
   const moscowTime = new Intl.DateTimeFormat('ru-RU', {
@@ -502,7 +502,7 @@ if ($('.schedule')) {
     $('.dial b').style.transform = 'rotate(' + minutes * 6 + 'deg)';
   }
   updateTime();
-  $('.schedule').hidden = false;
+  $('.daily-hours').hidden = false;
   setInterval(updateTime, 10000);
   document.addEventListener('visibilitychange', updateTime);
 }

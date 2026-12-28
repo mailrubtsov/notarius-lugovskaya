@@ -143,7 +143,7 @@
 <a aria-label="Позвонить на мобильный +7 969 150-00-44" href="tel:+79691500044"><svg aria-hidden="true" class="icon"><use href="#i-phone"></use></svg><small>+7 969 150-00-44</small></a>
 <a aria-label="WhatsApp, +7 969 150-00-44" href="https://wa.me/79691500044" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-chat"></use></svg><small>WhatsApp · +7 969 150-00-44</small></a>
 </div>
-<a class="button primary" href="https://w1299875.yclients.com/" rel="noopener noreferrer" target="_blank"><span>Записаться<span class="online"> онлайн</span></span><svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></a>
+<a class="button primary" href="#online"><span>Записаться<span class="online"> онлайн</span></span><svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></a>
 </div>
 <div class="brief" hidden="">
 <a href="#contacts">Щербинка · 40 лет Октября, 15/1</a>
@@ -153,7 +153,7 @@
 <div class="office-hours" id="hours">
 <svg aria-hidden="true" class="icon"><use href="#i-clock"></use></svg>
 <div>
-<a class="office-title" href="#booking">Режим работы</a>
+<a class="office-title" href="#reception-hours">Режим работы</a>
 <p id="weekdays">Пн–Пт <span><time>09:00</time>–<time>19:00</time></span></p>
 <p id="lunch">Перерыв в будни 13:00–13:45</p>
 <p id="weekend">Сб <span><time>10:00</time>–<time>17:00</time></span></p>
@@ -188,7 +188,7 @@
 <a data-area="fees" href="./notarialnoe-deystvie/tarify/">Тарифы и льготы</a>
 <a data-area="faq" href="./voprosy-i-otvety-notariusa/">Вопросы и ответы</a>
 <a data-area="reading" href="./poleznoe/">Статьи и новости</a>
-<a href="#booking">Запись онлайн</a>
+<a data-area="booking" href="#online">Запись онлайн</a>
 <div class="dropdown">
 <a data-area="contacts" href="./kontakty/">Контакты</a>
 <button aria-controls="contact-list" aria-expanded="false" aria-label="Способы связи и проезд" class="expand" hidden="" type="button"></button>
@@ -224,7 +224,7 @@
 <h1>Луговская <span>Ольга Сергеевна<svg aria-hidden="true" class="flourish" preserveAspectRatio="none" viewBox="0 0 500 24"><path d="M2 19Q181 -10 496 10L497 11Q416 12 374 22Q399 13 453 10Q178 -4 2 19Z" fill="currentColor"></path></svg></span></h1>
 <a class="number" href="#walk">Улица 40 лет Октября, 15/1 · 2-й этаж</a>
 <div class="buttons">
-<a class="button primary" href="https://w1299875.yclients.com/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Записаться на приём</a>
+<a class="button primary" href="#online"><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Записаться на приём</a>
 <a class="button outline" href="#message"><svg aria-hidden="true" class="icon"><use href="#i-mail"></use></svg>Написать нотариусу</a>
 </div>
 </div>
@@ -238,7 +238,7 @@
 <a href="#prepare"><svg aria-hidden="true"><use href="#q-sheet"></use></svg>Список документов</a>
 <a href="#fees"><svg aria-hidden="true"><use href="#q-scales"></use></svg>Тарифы и льготы</a>
 <a href="#visit"><svg aria-hidden="true"><use href="#q-case"></use></svg>Выезд нотариуса</a>
-<a href="#booking"><svg aria-hidden="true"><use href="#q-clock"></use></svg>Часы приёма</a>
+<a href="#reception-hours"><svg aria-hidden="true"><use href="#q-clock"></use></svg>Часы приёма</a>
 <a href="#contacts"><svg aria-hidden="true"><use href="#q-pin"></use></svg>Как добраться</a>
 </div>
 <section aria-labelledby="profile-title" class="wrap block profile" id="notary">
@@ -328,17 +328,27 @@
 <svg aria-hidden="true" class="ribbon" preserveAspectRatio="none" viewBox="0 0 1030 192"><use href="#ribbon"></use></svg>
 <div class="wrap block split">
 <div class="appointment-copy">
-<p class="eyebrow">График конторы</p>
+<p class="eyebrow">Приём в Щербинке</p>
 <h2>Записаться на приём <em>онлайн</em></h2>
-<p>Для визита в Щербинку выберите услугу и время в календаре YCLIENTS. Если календарь недоступен или нужен выезд, позвоните в контору.</p>
-<a class="button primary" href="https://w1299875.yclients.com/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Перейти к записи</a>
+<p>Выберите услугу, дату и свободное время. Укажите контактные данные и подтвердите запись в форме YCLIENTS.</p>
 </div>
-<div class="schedule" hidden="">
+<div aria-label="Запись через YCLIENTS" class="booking-box" id="online" role="region" tabindex="-1">
+<div class="booking-tools">
+<strong><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Запись онлайн</strong>
+<a href="https://n1299875.yclients.com/" rel="noopener noreferrer" target="_blank">Открыть отдельно<svg aria-hidden="true" class="icon"><use href="#i-arrow"></use></svg></a>
+</div>
+<iframe height="600" id="ms_booking_iframe" loading="lazy" referrerpolicy="no-referrer" src="https://n1299875.yclients.com/" title="Запись в нотариальную контору Ольги Луговской через YCLIENTS" width="600"></iframe>
+<p class="booking-help">Запись по телефону <a href="tel:+74951500044">+7 (495) 150-00-44</a></p>
+</div>
+<div class="schedule" id="reception-hours" tabindex="-1">
+<noscript><h3>Часы приёма</h3><p>Пн–Пт 09:00–19:00, перерыв 13:00–13:45<br/>Сб 10:00–17:00<br/>Вс 10:00–16:00</p></noscript>
+<div class="daily-hours" hidden="">
 <div class="card-title"><h3>Часы приёма</h3><span hidden="" id="moscow"></span><div aria-hidden="true" class="dial"><i></i><b></b></div></div>
 <div aria-label="Расписание по дням недели" class="days" role="group"><button aria-label="Понедельник" aria-pressed="false" type="button">Пн</button><button aria-label="Вторник" aria-pressed="false" type="button">Вт</button><button aria-label="Среда" aria-pressed="false" type="button">Ср</button><button aria-label="Четверг" aria-pressed="false" type="button">Чт</button><button aria-label="Пятница" aria-pressed="false" type="button">Пт</button><button aria-label="Суббота" aria-pressed="false" type="button">Сб</button><button aria-label="Воскресенье" aria-pressed="false" type="button">Вс</button></div>
 <div aria-atomic="true" aria-live="polite" class="day-info">
 <span class="day-name"></span><strong class="day-hours"></strong>
 <p class="break"></p>
+</div>
 </div>
 <p class="schedule-note">Уточнить время в праздники можно по номеру <a href="tel:+74951500044">+7 (495) 150-00-44</a>.</p>
 </div>
@@ -370,7 +380,7 @@
 <div class="questions" id="reception">
 <details data-keywords="выходные суббота воскресенье рабочий день">
 <summary>Можно ли записаться вечером или в выходные?</summary>
-<p>Приём в будни заканчивается в 19:00. В субботу ждём вас с 10:00 до 17:00, в воскресенье — с 10:00 до 16:00. Посмотрите свободные часы в <a href="https://w1299875.yclients.com/" rel="noopener noreferrer" target="_blank">календаре записи</a>.</p>
+<p>Приём в будни заканчивается в 19:00. В субботу ждём вас с 10:00 до 17:00, в воскресенье — с 10:00 до 16:00. Посмотрите свободные часы в <a href="#online">календаре записи</a>.</p>
 </details>
 <details data-keywords="станция мцд адрес этаж вход маршрут">
 <summary>Как найти вход со стороны улицы 40 лет Октября?</summary>
@@ -577,7 +587,7 @@
 <span><small>Нотариус города Москвы</small>Луговская<br/>Ольга Сергеевна</span>
 </a>
 <div class="footer-actions">
-<a class="button primary" href="https://w1299875.yclients.com/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Записаться онлайн</a>
+<a class="button primary" href="#online"><svg aria-hidden="true" class="icon"><use href="#i-calendar"></use></svg>Записаться онлайн</a>
 <a class="button outline" href="#message"><svg aria-hidden="true" class="icon"><use href="#i-mail"></use></svg>Написать нотариусу</a>
 </div>
 </div>
